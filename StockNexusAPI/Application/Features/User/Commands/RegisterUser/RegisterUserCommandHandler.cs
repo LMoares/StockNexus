@@ -1,5 +1,8 @@
 ﻿using MediatR;
 using Microsoft.EntityFrameworkCore;
+using FluentValidation;
+using FluentValidation.Results;
+using StockNexusAPI.Domain.Enums;
 using StockNexusAPI.Infrastructure.Persistence;
 namespace StockNexusAPI.Application.Features.User.Commands.RegisterUser
 {
@@ -14,11 +17,10 @@ namespace StockNexusAPI.Application.Features.User.Commands.RegisterUser
 
         public async Task<Unit> Handle(RegisterUserCommand request, CancellationToken token)
         {
-            Domain.Entities.User? managerExists = null;
-            
-            if (request.ManagerId != null)
+            if (request.ManagerId is int managerId && !await _context.Users
+                .AnyAsync(u => u.Id == managerId && u.Role == UserRole.Manager, token))
             {
-                managerExists = await _context.Users.FirstOrDefaultAsync(u => u.Id == request.ManagerId.Value, token);
+                throw new ValidationException([new ValidationFailure(nameof(request.ManagerId), "Enter the ID of an existing manager.")]);
             }
 
             var user = new Domain.Entities.User
@@ -28,8 +30,7 @@ namespace StockNexusAPI.Application.Features.User.Commands.RegisterUser
                 LastName = request.LastName,
                 Role = request.Role,
                 PasswordHash = BCrypt.Net.BCrypt.HashPassword(request.Password),
-                ManagerId = request.ManagerId,
-                Manager = managerExists
+                ManagerId = request.ManagerId
             };
 
             _context.Users.Add(user);

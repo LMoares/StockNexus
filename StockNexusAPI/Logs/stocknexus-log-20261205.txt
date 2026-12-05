@@ -1,0 +1,451 @@
+[2026-12-05 13:30:05 INF] Now listening on: https://localhost:7081
+[2026-12-05 13:30:05 INF] Now listening on: http://localhost:5195
+[2026-12-05 13:30:05 INF] Application started. Press Ctrl+C to shut down.
+[2026-12-05 13:30:05 INF] Hosting environment: Development
+[2026-12-05 13:30:05 INF] Content root path: C:\Users\moare\Documents\GitHub\StockNexus\StockNexusAPI
+[2026-12-05 13:32:09 ERR] An unhandled exception has occurred while executing the request.
+System.InvalidOperationException: This endpoint requires a rate limiting policy with name StrictApiPolicy, but no such policy exists.
+   at Microsoft.AspNetCore.RateLimiting.RateLimitingMiddleware.<CreateEndpointLimiter>b__15_0(HttpContext context)
+   at System.Threading.RateLimiting.DefaultPartitionedRateLimiter`2.GetRateLimiter(TResource resource)
+   at System.Threading.RateLimiting.DefaultPartitionedRateLimiter`2.AttemptAcquireCore(TResource resource, Int32 permitCount)
+   at Microsoft.AspNetCore.RateLimiting.RateLimitingMiddleware.CombinedAcquire(HttpContext context)
+   at Microsoft.AspNetCore.RateLimiting.RateLimitingMiddleware.TryAcquireAsync(HttpContext context, MetricsContext metricsContext)
+   at Microsoft.AspNetCore.RateLimiting.RateLimitingMiddleware.InvokeInternal(HttpContext context, EnableRateLimitingAttribute enableRateLimitingAttribute)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Swashbuckle.AspNetCore.SwaggerUI.SwaggerUIMiddleware.Invoke(HttpContext httpContext)
+   at Swashbuckle.AspNetCore.Swagger.SwaggerMiddleware.Invoke(HttpContext httpContext, ISwaggerProvider swaggerProvider)
+   at Microsoft.AspNetCore.Diagnostics.DeveloperExceptionPageMiddlewareImpl.Invoke(HttpContext context)
+[2026-12-05 13:33:22 INF] Application is shutting down...
+[2026-12-05 13:33:42 INF] Now listening on: https://localhost:7081
+[2026-12-05 13:33:42 INF] Now listening on: http://localhost:5195
+[2026-12-05 13:33:42 INF] Application started. Press Ctrl+C to shut down.
+[2026-12-05 13:33:42 INF] Hosting environment: Development
+[2026-12-05 13:33:42 INF] Content root path: C:\Users\moare\Documents\GitHub\StockNexus\StockNexusAPI
+[2026-12-05 13:33:48 WRN] You do not have a valid license key for the Lucky Penny software MediatR. This is allowed for development and testing scenarios. If you are running in production you are required to have a licensed version. Please visit https://luckypennysoftware.com to obtain a valid license.
+[2026-12-05 13:33:48 INF] Handling LoginUserCommand for UserId: null
+[2026-12-05 13:33:50 INF] StockNexusAPI Request: LoginUserCommand completed successfully in 1580 ms
+[2026-12-05 13:34:15 INF] Handling GetProductsQuery for UserId: 3
+[2026-12-05 13:34:15 INF] StockNexusAPI Request: GetProductsQuery completed successfully in 36 ms
+[2026-12-05 13:35:13 INF] Handling RegisterProductCommand for UserId: 3
+[2026-12-05 13:35:13 INF] StockNexusAPI Request: RegisterProductCommand completed successfully in 190 ms
+[2026-12-05 13:36:06 INF] Handling RegisterProductCommand for UserId: 3
+[2026-12-05 13:36:06 INF] StockNexusAPI Request: RegisterProductCommand completed successfully in 6 ms
+[2026-12-05 13:36:12 INF] Handling GetProductsQuery for UserId: 3
+[2026-12-05 13:36:12 INF] StockNexusAPI Request: GetProductsQuery completed successfully in 4 ms
+[2026-12-05 13:38:50 INF] Handling RegisterUserCommand for UserId: 3
+[2026-12-05 13:38:50 ERR] Failed executing DbCommand (11ms) [Parameters=[@p0='?', @p1='?', @p2='?', @p3='?' (DbType = Int32), @p4='?', @p5='?'], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO "Users" ("Email", "FirstName", "LastName", "ManagerId", "PasswordHash", "Role")
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5)
+RETURNING "Id";
+[2026-12-05 13:38:50 ERR] An exception occurred in the database while saving changes for context type 'StockNexusAPI.Infrastructure.Persistence.ApplicationDbContext'.
+Microsoft.EntityFrameworkCore.DbUpdateException: An error occurred while saving the entity changes. See the inner exception for details.
+ ---> Npgsql.PostgresException (0x80004005): 23503: insert or update on table "Users" violates foreign key constraint "FK_Users_Users_ManagerId"
+
+DETAIL: Detail redacted as it may contain sensitive data. Specify 'Include Error Detail' in the connection string to include this information.
+   at Npgsql.Internal.NpgsqlConnector.ReadMessageLong(Boolean async, DataRowLoadingMode dataRowLoadingMode, Boolean readingNotifications, Boolean isReadingPrependedMessage)
+   at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource<TResult>.GetResult(Int16 token)
+   at Npgsql.NpgsqlDataReader.NextResult(Boolean async, Boolean isConsuming, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlDataReader.NextResult(Boolean async, Boolean isConsuming, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteDbDataReaderAsync(CommandBehavior behavior, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+  Exception data:
+    Severity: ERROR
+    SqlState: 23503
+    MessageText: insert or update on table "Users" violates foreign key constraint "FK_Users_Users_ManagerId"
+    Detail: Detail redacted as it may contain sensitive data. Specify 'Include Error Detail' in the connection string to include this information.
+    SchemaName: public
+    TableName: Users
+    ConstraintName: FK_Users_Users_ManagerId
+    File: ri_triggers.c
+    Line: 2783
+    Routine: ri_ReportViolation
+   --- End of inner exception stack trace ---
+   at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+Microsoft.EntityFrameworkCore.DbUpdateException: An error occurred while saving the entity changes. See the inner exception for details.
+ ---> Npgsql.PostgresException (0x80004005): 23503: insert or update on table "Users" violates foreign key constraint "FK_Users_Users_ManagerId"
+
+DETAIL: Detail redacted as it may contain sensitive data. Specify 'Include Error Detail' in the connection string to include this information.
+   at Npgsql.Internal.NpgsqlConnector.ReadMessageLong(Boolean async, DataRowLoadingMode dataRowLoadingMode, Boolean readingNotifications, Boolean isReadingPrependedMessage)
+   at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource<TResult>.GetResult(Int16 token)
+   at Npgsql.NpgsqlDataReader.NextResult(Boolean async, Boolean isConsuming, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlDataReader.NextResult(Boolean async, Boolean isConsuming, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteDbDataReaderAsync(CommandBehavior behavior, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+  Exception data:
+    Severity: ERROR
+    SqlState: 23503
+    MessageText: insert or update on table "Users" violates foreign key constraint "FK_Users_Users_ManagerId"
+    Detail: Detail redacted as it may contain sensitive data. Specify 'Include Error Detail' in the connection string to include this information.
+    SchemaName: public
+    TableName: Users
+    ConstraintName: FK_Users_Users_ManagerId
+    File: ri_triggers.c
+    Line: 2783
+    Routine: ri_ReportViolation
+   --- End of inner exception stack trace ---
+   at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+[2026-12-05 13:38:50 ERR] StockNexusAPI Request: RegisterUserCommand for UserId: 3 threw an exception
+Microsoft.EntityFrameworkCore.DbUpdateException: An error occurred while saving the entity changes. See the inner exception for details.
+ ---> Npgsql.PostgresException (0x80004005): 23503: insert or update on table "Users" violates foreign key constraint "FK_Users_Users_ManagerId"
+
+DETAIL: Detail redacted as it may contain sensitive data. Specify 'Include Error Detail' in the connection string to include this information.
+   at Npgsql.Internal.NpgsqlConnector.ReadMessageLong(Boolean async, DataRowLoadingMode dataRowLoadingMode, Boolean readingNotifications, Boolean isReadingPrependedMessage)
+   at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource<TResult>.GetResult(Int16 token)
+   at Npgsql.NpgsqlDataReader.NextResult(Boolean async, Boolean isConsuming, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlDataReader.NextResult(Boolean async, Boolean isConsuming, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteDbDataReaderAsync(CommandBehavior behavior, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+  Exception data:
+    Severity: ERROR
+    SqlState: 23503
+    MessageText: insert or update on table "Users" violates foreign key constraint "FK_Users_Users_ManagerId"
+    Detail: Detail redacted as it may contain sensitive data. Specify 'Include Error Detail' in the connection string to include this information.
+    SchemaName: public
+    TableName: Users
+    ConstraintName: FK_Users_Users_ManagerId
+    File: ri_triggers.c
+    Line: 2783
+    Routine: ri_ReportViolation
+   --- End of inner exception stack trace ---
+   at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+   at StockNexusAPI.Application.Features.User.Commands.RegisterUser.RegisterUserCommandHandler.Handle(RegisterUserCommand request, CancellationToken token) in C:\Users\moare\Documents\GitHub\StockNexus\StockNexusAPI\Application\Features\User\Commands\RegisterUser\RegisterUserCommandHandler.cs:line 36
+   at StockNexusAPI.Application.Behaviors.LoggingBehavior`2.Handle(TRequest request, RequestHandlerDelegate`1 next, CancellationToken token) in C:\Users\moare\Documents\GitHub\StockNexus\StockNexusAPI\Application\Behaviors\LoggingBehavior.cs:line 33
+[2026-12-05 13:38:50 INF] StockNexusAPI Request: RegisterUserCommand completed successfully in 359 ms
+[2026-12-05 13:38:50 ERR] An unhandled exception has occurred while executing the request.
+Microsoft.EntityFrameworkCore.DbUpdateException: An error occurred while saving the entity changes. See the inner exception for details.
+ ---> Npgsql.PostgresException (0x80004005): 23503: insert or update on table "Users" violates foreign key constraint "FK_Users_Users_ManagerId"
+
+DETAIL: Detail redacted as it may contain sensitive data. Specify 'Include Error Detail' in the connection string to include this information.
+   at Npgsql.Internal.NpgsqlConnector.ReadMessageLong(Boolean async, DataRowLoadingMode dataRowLoadingMode, Boolean readingNotifications, Boolean isReadingPrependedMessage)
+   at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource<TResult>.GetResult(Int16 token)
+   at Npgsql.NpgsqlDataReader.NextResult(Boolean async, Boolean isConsuming, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlDataReader.NextResult(Boolean async, Boolean isConsuming, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteDbDataReaderAsync(CommandBehavior behavior, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+  Exception data:
+    Severity: ERROR
+    SqlState: 23503
+    MessageText: insert or update on table "Users" violates foreign key constraint "FK_Users_Users_ManagerId"
+    Detail: Detail redacted as it may contain sensitive data. Specify 'Include Error Detail' in the connection string to include this information.
+    SchemaName: public
+    TableName: Users
+    ConstraintName: FK_Users_Users_ManagerId
+    File: ri_triggers.c
+    Line: 2783
+    Routine: ri_ReportViolation
+   --- End of inner exception stack trace ---
+   at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+   at StockNexusAPI.Application.Features.User.Commands.RegisterUser.RegisterUserCommandHandler.Handle(RegisterUserCommand request, CancellationToken token) in C:\Users\moare\Documents\GitHub\StockNexus\StockNexusAPI\Application\Features\User\Commands\RegisterUser\RegisterUserCommandHandler.cs:line 36
+   at StockNexusAPI.Application.Behaviors.LoggingBehavior`2.Handle(TRequest request, RequestHandlerDelegate`1 next, CancellationToken token) in C:\Users\moare\Documents\GitHub\StockNexus\StockNexusAPI\Application\Behaviors\LoggingBehavior.cs:line 33
+   at StockNexusAPI.Application.Behaviors.ValidationBehavior`2.Handle(TRequest request, RequestHandlerDelegate`1 next, CancellationToken cancellationToken) in C:\Users\moare\Documents\GitHub\StockNexus\StockNexusAPI\Application\Behaviors\ValidationBehavior.cs:line 34
+   at StockNexusAPI.API.Controllers.UserController.CreateUser(RegisterUserCommand command) in C:\Users\moare\Documents\GitHub\StockNexus\StockNexusAPI\API\Controllers\UserController.cs:line 34
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.RateLimiting.RateLimitingMiddleware.InvokeInternal(HttpContext context, EnableRateLimitingAttribute enableRateLimitingAttribute)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Swashbuckle.AspNetCore.SwaggerUI.SwaggerUIMiddleware.Invoke(HttpContext httpContext)
+   at Swashbuckle.AspNetCore.Swagger.SwaggerMiddleware.Invoke(HttpContext httpContext, ISwaggerProvider swaggerProvider)
+   at Microsoft.AspNetCore.Diagnostics.DeveloperExceptionPageMiddlewareImpl.Invoke(HttpContext context)
+[2026-12-05 13:39:08 INF] Handling RegisterUserCommand for UserId: 3
+[2026-12-05 13:39:09 INF] StockNexusAPI Request: RegisterUserCommand completed successfully in 131 ms
+[2026-12-05 13:39:59 INF] Handling LoginUserCommand for UserId: null
+[2026-12-05 13:39:59 INF] StockNexusAPI Request: LoginUserCommand completed successfully in 131 ms
+[2026-12-05 13:40:31 INF] Handling CreateRequestCommand for UserId: 6
+[2026-12-05 13:40:31 INF] StockNexusAPI Request: CreateRequestCommand completed successfully in 43 ms
+[2026-12-05 13:40:43 INF] Handling CreateRequestCommand for UserId: 6
+[2026-12-05 13:40:43 ERR] An exception occurred while iterating over the results of a query for context type 'StockNexusAPI.Infrastructure.Persistence.ApplicationDbContext'.
+System.InvalidOperationException: A second operation was started on this context instance before a previous operation completed. This is usually caused by different threads concurrently using the same instance of DbContext. For more information on how to avoid threading issues with DbContext, see https://go.microsoft.com/fwlink/?linkid=2097913.
+   at Microsoft.EntityFrameworkCore.Infrastructure.Internal.ConcurrencyDetector.EnterCriticalSection()
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+System.InvalidOperationException: A second operation was started on this context instance before a previous operation completed. This is usually caused by different threads concurrently using the same instance of DbContext. For more information on how to avoid threading issues with DbContext, see https://go.microsoft.com/fwlink/?linkid=2097913.
+   at Microsoft.EntityFrameworkCore.Infrastructure.Internal.ConcurrencyDetector.EnterCriticalSection()
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+[2026-12-05 13:40:43 ERR] StockNexusAPI Request: CreateRequestCommand for UserId: 6 threw an exception
+System.InvalidOperationException: A second operation was started on this context instance before a previous operation completed. This is usually caused by different threads concurrently using the same instance of DbContext. For more information on how to avoid threading issues with DbContext, see https://go.microsoft.com/fwlink/?linkid=2097913.
+   at Microsoft.EntityFrameworkCore.Infrastructure.Internal.ConcurrencyDetector.EnterCriticalSection()
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+   at Microsoft.EntityFrameworkCore.Query.ShapedQueryCompilingExpressionVisitor.SingleAsync[TSource](IAsyncEnumerable`1 asyncEnumerable, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.ShapedQueryCompilingExpressionVisitor.SingleAsync[TSource](IAsyncEnumerable`1 asyncEnumerable, CancellationToken cancellationToken)
+   at StockNexusAPI.Application.Features.Request.Commands.CreateRequest.CreateRequestCommandHandler.Handle(CreateRequestCommand request, CancellationToken token) in C:\Users\moare\Documents\GitHub\StockNexus\StockNexusAPI\Application\Features\Request\Commands\CreateRequest\CreateRequestCommandHandler.cs:line 32
+   at StockNexusAPI.Application.Behaviors.LoggingBehavior`2.Handle(TRequest request, RequestHandlerDelegate`1 next, CancellationToken token) in C:\Users\moare\Documents\GitHub\StockNexus\StockNexusAPI\Application\Behaviors\LoggingBehavior.cs:line 33
+[2026-12-05 13:40:43 INF] StockNexusAPI Request: CreateRequestCommand completed successfully in 9 ms
+[2026-12-05 13:40:43 ERR] An unhandled exception has occurred while executing the request.
+System.InvalidOperationException: A second operation was started on this context instance before a previous operation completed. This is usually caused by different threads concurrently using the same instance of DbContext. For more information on how to avoid threading issues with DbContext, see https://go.microsoft.com/fwlink/?linkid=2097913.
+   at Microsoft.EntityFrameworkCore.Infrastructure.Internal.ConcurrencyDetector.EnterCriticalSection()
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+   at Microsoft.EntityFrameworkCore.Query.ShapedQueryCompilingExpressionVisitor.SingleAsync[TSource](IAsyncEnumerable`1 asyncEnumerable, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.ShapedQueryCompilingExpressionVisitor.SingleAsync[TSource](IAsyncEnumerable`1 asyncEnumerable, CancellationToken cancellationToken)
+   at StockNexusAPI.Application.Features.Request.Commands.CreateRequest.CreateRequestCommandHandler.Handle(CreateRequestCommand request, CancellationToken token) in C:\Users\moare\Documents\GitHub\StockNexus\StockNexusAPI\Application\Features\Request\Commands\CreateRequest\CreateRequestCommandHandler.cs:line 32
+   at StockNexusAPI.Application.Behaviors.LoggingBehavior`2.Handle(TRequest request, RequestHandlerDelegate`1 next, CancellationToken token) in C:\Users\moare\Documents\GitHub\StockNexus\StockNexusAPI\Application\Behaviors\LoggingBehavior.cs:line 33
+   at StockNexusAPI.Application.Behaviors.ValidationBehavior`2.Handle(TRequest request, RequestHandlerDelegate`1 next, CancellationToken cancellationToken) in C:\Users\moare\Documents\GitHub\StockNexus\StockNexusAPI\Application\Behaviors\ValidationBehavior.cs:line 34
+   at StockNexusAPI.API.Controllers.ProductRequestsController.Create(CreateRequestCommand command) in C:\Users\moare\Documents\GitHub\StockNexus\StockNexusAPI\API\Controllers\ProductRequestsController.cs:line 30
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.InvokeInnerFilterAsync()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.RateLimiting.RateLimitingMiddleware.InvokeInternal(HttpContext context, EnableRateLimitingAttribute enableRateLimitingAttribute)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Swashbuckle.AspNetCore.SwaggerUI.SwaggerUIMiddleware.Invoke(HttpContext httpContext)
+   at Swashbuckle.AspNetCore.Swagger.SwaggerMiddleware.Invoke(HttpContext httpContext, ISwaggerProvider swaggerProvider)
+   at Microsoft.AspNetCore.Diagnostics.DeveloperExceptionPageMiddlewareImpl.Invoke(HttpContext context)
+[2026-12-05 13:40:57 INF] Handling CreateRequestCommand for UserId: 6
+[2026-12-05 13:40:57 ERR] An exception occurred while iterating over the results of a query for context type 'StockNexusAPI.Infrastructure.Persistence.ApplicationDbContext'.
+System.InvalidOperationException: A second operation was started on this context instance before a previous operation completed. This is usually caused by different threads concurrently using the same instance of DbContext. For more information on how to avoid threading issues with DbContext, see https://go.microsoft.com/fwlink/?linkid=2097913.
+   at Microsoft.EntityFrameworkCore.Infrastructure.Internal.ConcurrencyDetector.EnterCriticalSection()
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+System.InvalidOperationException: A second operation was started on this context instance before a previous operation completed. This is usually caused by different threads concurrently using the same instance of DbContext. For more information on how to avoid threading issues with DbContext, see https://go.microsoft.com/fwlink/?linkid=2097913.
+   at Microsoft.EntityFrameworkCore.Infrastructure.Internal.ConcurrencyDetector.EnterCriticalSection()
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+[2026-12-05 13:40:57 ERR] StockNexusAPI Request: CreateRequestCommand for UserId: 6 threw an exception
+System.InvalidOperationException: A second operation was started on this context instance before a previous operation completed. This is usually caused by different threads concurrently using the same instance of DbContext. For more information on how to avoid threading issues with DbContext, see https://go.microsoft.com/fwlink/?linkid=2097913.
+   at Microsoft.EntityFrameworkCore.Infrastructure.Internal.ConcurrencyDetector.EnterCriticalSection()
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+   at Microsoft.EntityFrameworkCore.Query.ShapedQueryCompilingExpressionVisitor.SingleAsync[TSource](IAsyncEnumerable`1 asyncEnumerable, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.ShapedQueryCompilingExpressionVisitor.SingleAsync[TSource](IAsyncEnumerable`1 asyncEnumerable, CancellationToken cancellationToken)
+   at StockNexusAPI.Application.Features.Request.Commands.CreateRequest.CreateRequestCommandHandler.Handle(CreateRequestCommand request, CancellationToken token) in C:\Users\moare\Documents\GitHub\StockNexus\StockNexusAPI\Application\Features\Request\Commands\CreateRequest\CreateRequestCommandHandler.cs:line 32
+   at StockNexusAPI.Application.Behaviors.LoggingBehavior`2.Handle(TRequest request, RequestHandlerDelegate`1 next, CancellationToken token) in C:\Users\moare\Documents\GitHub\StockNexus\StockNexusAPI\Application\Behaviors\LoggingBehavior.cs:line 33
+[2026-12-05 13:40:57 INF] StockNexusAPI Request: CreateRequestCommand completed successfully in 6 ms
+[2026-12-05 13:40:57 ERR] An unhandled exception has occurred while executing the request.
+System.InvalidOperationException: A second operation was started on this context instance before a previous operation completed. This is usually caused by different threads concurrently using the same instance of DbContext. For more information on how to avoid threading issues with DbContext, see https://go.microsoft.com/fwlink/?linkid=2097913.
+   at Microsoft.EntityFrameworkCore.Infrastructure.Internal.ConcurrencyDetector.EnterCriticalSection()
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+   at Microsoft.EntityFrameworkCore.Query.ShapedQueryCompilingExpressionVisitor.SingleAsync[TSource](IAsyncEnumerable`1 asyncEnumerable, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.ShapedQueryCompilingExpressionVisitor.SingleAsync[TSource](IAsyncEnumerable`1 asyncEnumerable, CancellationToken cancellationToken)
+   at StockNexusAPI.Application.Features.Request.Commands.CreateRequest.CreateRequestCommandHandler.Handle(CreateRequestCommand request, CancellationToken token) in C:\Users\moare\Documents\GitHub\StockNexus\StockNexusAPI\Application\Features\Request\Commands\CreateRequest\CreateRequestCommandHandler.cs:line 32
+   at StockNexusAPI.Application.Behaviors.LoggingBehavior`2.Handle(TRequest request, RequestHandlerDelegate`1 next, CancellationToken token) in C:\Users\moare\Documents\GitHub\StockNexus\StockNexusAPI\Application\Behaviors\LoggingBehavior.cs:line 33
+   at StockNexusAPI.Application.Behaviors.ValidationBehavior`2.Handle(TRequest request, RequestHandlerDelegate`1 next, CancellationToken cancellationToken) in C:\Users\moare\Documents\GitHub\StockNexus\StockNexusAPI\Application\Behaviors\ValidationBehavior.cs:line 34
+   at StockNexusAPI.API.Controllers.ProductRequestsController.Create(CreateRequestCommand command) in C:\Users\moare\Documents\GitHub\StockNexus\StockNexusAPI\API\Controllers\ProductRequestsController.cs:line 30
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.InvokeInnerFilterAsync()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.RateLimiting.RateLimitingMiddleware.InvokeInternal(HttpContext context, EnableRateLimitingAttribute enableRateLimitingAttribute)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Swashbuckle.AspNetCore.SwaggerUI.SwaggerUIMiddleware.Invoke(HttpContext httpContext)
+   at Swashbuckle.AspNetCore.Swagger.SwaggerMiddleware.Invoke(HttpContext httpContext, ISwaggerProvider swaggerProvider)
+   at Microsoft.AspNetCore.Diagnostics.DeveloperExceptionPageMiddlewareImpl.Invoke(HttpContext context)
+[2026-12-05 13:41:29 INF] Handling GetEmployeeProductRequestsQuery for UserId: 6
+[2026-12-05 13:41:29 INF] StockNexusAPI Request: GetEmployeeProductRequestsQuery completed successfully in 59 ms
+[2026-12-05 13:41:43 INF] Handling CreateRequestCommand for UserId: 6
+[2026-12-05 13:41:43 ERR] An exception occurred while iterating over the results of a query for context type 'StockNexusAPI.Infrastructure.Persistence.ApplicationDbContext'.
+System.InvalidOperationException: A second operation was started on this context instance before a previous operation completed. This is usually caused by different threads concurrently using the same instance of DbContext. For more information on how to avoid threading issues with DbContext, see https://go.microsoft.com/fwlink/?linkid=2097913.
+   at Microsoft.EntityFrameworkCore.Infrastructure.Internal.ConcurrencyDetector.EnterCriticalSection()
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+System.InvalidOperationException: A second operation was started on this context instance before a previous operation completed. This is usually caused by different threads concurrently using the same instance of DbContext. For more information on how to avoid threading issues with DbContext, see https://go.microsoft.com/fwlink/?linkid=2097913.
+   at Microsoft.EntityFrameworkCore.Infrastructure.Internal.ConcurrencyDetector.EnterCriticalSection()
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+[2026-12-05 13:41:43 ERR] StockNexusAPI Request: CreateRequestCommand for UserId: 6 threw an exception
+System.InvalidOperationException: A second operation was started on this context instance before a previous operation completed. This is usually caused by different threads concurrently using the same instance of DbContext. For more information on how to avoid threading issues with DbContext, see https://go.microsoft.com/fwlink/?linkid=2097913.
+   at Microsoft.EntityFrameworkCore.Infrastructure.Internal.ConcurrencyDetector.EnterCriticalSection()
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+   at Microsoft.EntityFrameworkCore.Query.ShapedQueryCompilingExpressionVisitor.SingleAsync[TSource](IAsyncEnumerable`1 asyncEnumerable, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.ShapedQueryCompilingExpressionVisitor.SingleAsync[TSource](IAsyncEnumerable`1 asyncEnumerable, CancellationToken cancellationToken)
+   at StockNexusAPI.Application.Features.Request.Commands.CreateRequest.CreateRequestCommandHandler.Handle(CreateRequestCommand request, CancellationToken token) in C:\Users\moare\Documents\GitHub\StockNexus\StockNexusAPI\Application\Features\Request\Commands\CreateRequest\CreateRequestCommandHandler.cs:line 32
+   at StockNexusAPI.Application.Behaviors.LoggingBehavior`2.Handle(TRequest request, RequestHandlerDelegate`1 next, CancellationToken token) in C:\Users\moare\Documents\GitHub\StockNexus\StockNexusAPI\Application\Behaviors\LoggingBehavior.cs:line 33
+[2026-12-05 13:41:43 INF] StockNexusAPI Request: CreateRequestCommand completed successfully in 5 ms
+[2026-12-05 13:41:43 ERR] An unhandled exception has occurred while executing the request.
+System.InvalidOperationException: A second operation was started on this context instance before a previous operation completed. This is usually caused by different threads concurrently using the same instance of DbContext. For more information on how to avoid threading issues with DbContext, see https://go.microsoft.com/fwlink/?linkid=2097913.
+   at Microsoft.EntityFrameworkCore.Infrastructure.Internal.ConcurrencyDetector.EnterCriticalSection()
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+   at Microsoft.EntityFrameworkCore.Query.ShapedQueryCompilingExpressionVisitor.SingleAsync[TSource](IAsyncEnumerable`1 asyncEnumerable, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.ShapedQueryCompilingExpressionVisitor.SingleAsync[TSource](IAsyncEnumerable`1 asyncEnumerable, CancellationToken cancellationToken)
+   at StockNexusAPI.Application.Features.Request.Commands.CreateRequest.CreateRequestCommandHandler.Handle(CreateRequestCommand request, CancellationToken token) in C:\Users\moare\Documents\GitHub\StockNexus\StockNexusAPI\Application\Features\Request\Commands\CreateRequest\CreateRequestCommandHandler.cs:line 32
+   at StockNexusAPI.Application.Behaviors.LoggingBehavior`2.Handle(TRequest request, RequestHandlerDelegate`1 next, CancellationToken token) in C:\Users\moare\Documents\GitHub\StockNexus\StockNexusAPI\Application\Behaviors\LoggingBehavior.cs:line 33
+   at StockNexusAPI.Application.Behaviors.ValidationBehavior`2.Handle(TRequest request, RequestHandlerDelegate`1 next, CancellationToken cancellationToken) in C:\Users\moare\Documents\GitHub\StockNexus\StockNexusAPI\Application\Behaviors\ValidationBehavior.cs:line 34
+   at StockNexusAPI.API.Controllers.ProductRequestsController.Create(CreateRequestCommand command) in C:\Users\moare\Documents\GitHub\StockNexus\StockNexusAPI\API\Controllers\ProductRequestsController.cs:line 30
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.InvokeInnerFilterAsync()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.RateLimiting.RateLimitingMiddleware.InvokeInternal(HttpContext context, EnableRateLimitingAttribute enableRateLimitingAttribute)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Swashbuckle.AspNetCore.SwaggerUI.SwaggerUIMiddleware.Invoke(HttpContext httpContext)
+   at Swashbuckle.AspNetCore.Swagger.SwaggerMiddleware.Invoke(HttpContext httpContext, ISwaggerProvider swaggerProvider)
+   at Microsoft.AspNetCore.Diagnostics.DeveloperExceptionPageMiddlewareImpl.Invoke(HttpContext context)
+[2026-12-05 13:44:19 INF] Application is shutting down...
+[2026-12-05 13:46:21 INF] Now listening on: https://localhost:7081
+[2026-12-05 13:46:21 INF] Now listening on: http://localhost:5195
+[2026-12-05 13:46:21 INF] Application started. Press Ctrl+C to shut down.
+[2026-12-05 13:46:21 INF] Hosting environment: Development
+[2026-12-05 13:46:21 INF] Content root path: C:\Users\moare\Documents\GitHub\StockNexus\StockNexusAPI
+[2026-12-05 13:47:04 WRN] You do not have a valid license key for the Lucky Penny software MediatR. This is allowed for development and testing scenarios. If you are running in production you are required to have a licensed version. Please visit https://luckypennysoftware.com to obtain a valid license.
+[2026-12-05 13:47:04 INF] Handling CreateRequestCommand for UserId: 6
+[2026-12-05 13:47:05 INF] StockNexusAPI Request: CreateRequestCommand completed successfully in 1164 ms
+[2026-12-05 13:47:12 INF] Handling GetEmployeeProductRequestsQuery for UserId: 6
+[2026-12-05 13:47:12 INF] StockNexusAPI Request: GetEmployeeProductRequestsQuery completed successfully in 97 ms
+[2026-12-05 13:47:49 INF] Handling GetProductRequestByIdQuery for UserId: 6
+[2026-12-05 13:47:49 INF] StockNexusAPI Request: GetProductRequestByIdQuery completed successfully in 80 ms
+[2026-12-05 13:48:15 INF] Handling LoginUserCommand for UserId: null
+[2026-12-05 13:48:16 INF] StockNexusAPI Request: LoginUserCommand completed successfully in 276 ms
+[2026-12-05 13:48:27 INF] Handling GetManagerProductRequestsQuery for UserId: 4
+[2026-12-05 13:48:27 INF] StockNexusAPI Request: GetManagerProductRequestsQuery completed successfully in 7 ms
+[2026-12-05 13:49:04 INF] Handling ReviewRequestCommand for UserId: 4
+[2026-12-05 13:49:04 INF] StockNexusAPI Request: ReviewRequestCommand completed successfully in 15 ms
+[2026-12-05 13:49:14 INF] Handling GetManagerProductRequestsQuery for UserId: 4
+[2026-12-05 13:49:14 INF] StockNexusAPI Request: GetManagerProductRequestsQuery completed successfully in 6 ms
+[2026-12-05 16:01:14 INF] Application is shutting down...
+[2026-12-05 16:01:35 INF] Now listening on: https://localhost:8000
+[2026-12-05 16:01:35 INF] Now listening on: http://localhost:5195
+[2026-12-05 16:01:35 INF] Application started. Press Ctrl+C to shut down.
+[2026-12-05 16:01:35 INF] Hosting environment: Development
+[2026-12-05 16:01:35 INF] Content root path: C:\Users\moare\Documents\GitHub\StockNexus\StockNexusAPI
+[2026-12-05 19:01:04 INF] Application is shutting down...
+[2026-12-05 22:07:57 INF] Now listening on: https://localhost:8000
+[2026-12-05 22:07:57 INF] Now listening on: http://localhost:5195
+[2026-12-05 22:07:57 INF] Application started. Press Ctrl+C to shut down.
+[2026-12-05 22:07:57 INF] Hosting environment: Development
+[2026-12-05 22:07:57 INF] Content root path: C:\Users\moare\Documents\GitHub\StockNexus\StockNexusAPI
+[2026-12-05 23:18:46 WRN] You do not have a valid license key for the Lucky Penny software MediatR. This is allowed for development and testing scenarios. If you are running in production you are required to have a licensed version. Please visit https://luckypennysoftware.com to obtain a valid license.
+[2026-12-05 23:18:46 INF] Handling LoginUserCommand for UserId: null
+[2026-12-05 23:18:48 INF] StockNexusAPI Request: LoginUserCommand completed successfully in 1648 ms
+[2026-12-05 23:18:48 INF] Handling GetProductsQuery for UserId: 3
+[2026-12-05 23:18:48 INF] StockNexusAPI Request: GetProductsQuery completed successfully in 44 ms
+[2026-12-05 23:19:21 INF] Handling LoginUserCommand for UserId: null
+[2026-12-05 23:19:21 INF] StockNexusAPI Request: LoginUserCommand completed successfully in 300 ms
+[2026-12-05 23:19:21 INF] Handling GetEmployeeProductRequestsQuery for UserId: 6
+[2026-12-05 23:19:21 INF] StockNexusAPI Request: GetEmployeeProductRequestsQuery completed successfully in 75 ms
+[2026-12-05 23:19:27 INF] Handling GetProductRequestByIdQuery for UserId: 6
+[2026-12-05 23:19:27 INF] StockNexusAPI Request: GetProductRequestByIdQuery completed successfully in 25 ms
+[2026-12-05 23:19:35 INF] Handling GetProductsQuery for UserId: 6
+[2026-12-05 23:19:35 INF] StockNexusAPI Request: GetProductsQuery completed successfully in 2 ms
+[2026-12-05 23:19:39 INF] Handling CreateRequestCommand for UserId: 6
+[2026-12-05 23:19:39 INF] StockNexusAPI Request: CreateRequestCommand completed successfully in 129 ms
+[2026-12-05 23:19:47 INF] Handling GetEmployeeProductRequestsQuery for UserId: 6
+[2026-12-05 23:19:47 INF] StockNexusAPI Request: GetEmployeeProductRequestsQuery completed successfully in 2 ms
+[2026-12-05 23:21:13 INF] Handling GetEmployeeProductRequestsQuery for UserId: 6
+[2026-12-05 23:21:13 INF] StockNexusAPI Request: GetEmployeeProductRequestsQuery completed successfully in 4 ms
+[2026-12-05 23:21:46 INF] Handling LoginUserCommand for UserId: null
+[2026-12-05 23:21:46 ERR] StockNexusAPI Request: LoginUserCommand for UserId: null threw an exception
+System.UnauthorizedAccessException: Invalid email or password.
+   at StockNexusAPI.Application.Features.User.Commands.LoginUser.LoginUserCommandHandler.Handle(LoginUserCommand request, CancellationToken token) in C:\Users\moare\Documents\GitHub\StockNexus\StockNexusAPI\Application\Features\User\Commands\LoginUser\LoginUserCommandHandler.cs:line 25
+   at StockNexusAPI.Application.Behaviors.LoggingBehavior`2.Handle(TRequest request, RequestHandlerDelegate`1 next, CancellationToken token) in C:\Users\moare\Documents\GitHub\StockNexus\StockNexusAPI\Application\Behaviors\LoggingBehavior.cs:line 33
+[2026-12-05 23:21:46 INF] StockNexusAPI Request: LoginUserCommand completed successfully in 138 ms
+[2026-12-05 23:21:46 ERR] An unhandled exception has occurred while executing the request.
+System.UnauthorizedAccessException: Invalid email or password.
+   at StockNexusAPI.Application.Features.User.Commands.LoginUser.LoginUserCommandHandler.Handle(LoginUserCommand request, CancellationToken token) in C:\Users\moare\Documents\GitHub\StockNexus\StockNexusAPI\Application\Features\User\Commands\LoginUser\LoginUserCommandHandler.cs:line 25
+   at StockNexusAPI.Application.Behaviors.LoggingBehavior`2.Handle(TRequest request, RequestHandlerDelegate`1 next, CancellationToken token) in C:\Users\moare\Documents\GitHub\StockNexus\StockNexusAPI\Application\Behaviors\LoggingBehavior.cs:line 33
+   at StockNexusAPI.Application.Behaviors.ValidationBehavior`2.Handle(TRequest request, RequestHandlerDelegate`1 next, CancellationToken cancellationToken) in C:\Users\moare\Documents\GitHub\StockNexus\StockNexusAPI\Application\Behaviors\ValidationBehavior.cs:line 34
+   at StockNexusAPI.API.Controllers.AuthController.Login(LoginUserCommand command) in C:\Users\moare\Documents\GitHub\StockNexus\StockNexusAPI\API\Controllers\AuthController.cs:line 25
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.RateLimiting.RateLimitingMiddleware.InvokeInternal(HttpContext context, EnableRateLimitingAttribute enableRateLimitingAttribute)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Swashbuckle.AspNetCore.SwaggerUI.SwaggerUIMiddleware.Invoke(HttpContext httpContext)
+   at Swashbuckle.AspNetCore.Swagger.SwaggerMiddleware.Invoke(HttpContext httpContext, ISwaggerProvider swaggerProvider)
+   at Microsoft.AspNetCore.Diagnostics.DeveloperExceptionPageMiddlewareImpl.Invoke(HttpContext context)
+[2026-12-05 23:21:52 INF] Handling LoginUserCommand for UserId: null
+[2026-12-05 23:21:52 INF] StockNexusAPI Request: LoginUserCommand completed successfully in 124 ms
+[2026-12-05 23:21:52 INF] Handling GetManagerProductRequestsQuery for UserId: 4
+[2026-12-05 23:21:52 INF] StockNexusAPI Request: GetManagerProductRequestsQuery completed successfully in 8 ms
+[2026-12-05 23:21:55 INF] Handling GetProductsQuery for UserId: 4
+[2026-12-05 23:21:55 INF] StockNexusAPI Request: GetProductsQuery completed successfully in 1 ms
+[2026-12-05 23:22:05 INF] Handling GetProductsQuery for UserId: 4
+[2026-12-05 23:22:05 INF] StockNexusAPI Request: GetProductsQuery completed successfully in 0 ms
+[2026-12-05 23:22:06 INF] Handling GetManagerProductRequestsQuery for UserId: 4
+[2026-12-05 23:22:06 INF] StockNexusAPI Request: GetManagerProductRequestsQuery completed successfully in 1 ms
+[2026-12-05 23:22:07 INF] Handling GetProductsQuery for UserId: 4
+[2026-12-05 23:22:07 INF] StockNexusAPI Request: GetProductsQuery completed successfully in 1 ms
+[2026-12-05 23:22:16 INF] Handling GetProductsQuery for UserId: 4
+[2026-12-05 23:22:16 INF] StockNexusAPI Request: GetProductsQuery completed successfully in 1 ms
+[2026-12-05 23:22:16 INF] Handling GetManagerProductRequestsQuery for UserId: 4
+[2026-12-05 23:22:16 INF] StockNexusAPI Request: GetManagerProductRequestsQuery completed successfully in 2 ms
+[2026-12-05 23:22:17 INF] Handling GetProductsQuery for UserId: 4
+[2026-12-05 23:22:17 INF] StockNexusAPI Request: GetProductsQuery completed successfully in 0 ms
+[2026-12-05 23:22:19 INF] Handling GetManagerProductRequestsQuery for UserId: 4
+[2026-12-05 23:22:19 INF] StockNexusAPI Request: GetManagerProductRequestsQuery completed successfully in 1 ms
+[2026-12-05 23:22:20 INF] Handling GetProductRequestByIdQuery for UserId: 4
+[2026-12-05 23:22:20 INF] StockNexusAPI Request: GetProductRequestByIdQuery completed successfully in 1 ms
+[2026-12-05 23:22:38 INF] Handling ReviewRequestCommand for UserId: 4
+[2026-12-05 23:22:38 INF] StockNexusAPI Request: ReviewRequestCommand completed successfully in 15 ms
+[2026-12-05 23:22:38 INF] Handling GetManagerProductRequestsQuery for UserId: 4
+[2026-12-05 23:22:38 INF] StockNexusAPI Request: GetManagerProductRequestsQuery completed successfully in 1 ms
+[2026-12-05 23:22:45 INF] Handling GetManagerProductRequestsQuery for UserId: 4
+[2026-12-05 23:22:45 INF] StockNexusAPI Request: GetManagerProductRequestsQuery completed successfully in 1 ms
+[2026-12-05 23:28:58 INF] Application is shutting down...

@@ -1,88 +1,99 @@
-# StockNexus Backend API
+# StockNexus
 
-## Project Overview
+StockNexus is a product catalog and request workspace. Employees request items from the catalog, and their assigned managers approve or deny those requests. The React frontend uses an ASP.NET Core API backed by PostgreSQL.
 
-StockNexus is a robust backend API built with .NET 10, designed to manage inventory, products, and employee product requests. It provides a structured workflow for employees to request products and for managers to review and approve or deny those requests.
+## Features and roles
 
-This API acts as the core backend for an inventory management platform, utilizing clean architecture principles, CQRS with MediatR, and comprehensive JWT-based authentication and authorization.
+| Role | Workspace access |
+| --- | --- |
+| Employee | Browse the catalog, submit requests with a quantity, and track their own requests and manager messages. |
+| Manager | Filter and review assigned requests, add and delete products, and create employee and manager accounts. |
+| Administrator | Browse, add, and delete products and create accounts for all three roles. |
 
-## Features
+All signed-in users can search the catalog by product description and view their account details. Managers can select pending rows in the request table and approve or deny them with an optional shared message of up to 500 characters. Each decision is saved separately, and the table reports any failures. Deleting a product also deletes its associated request history through the database relationship.
 
--   **User Authentication & Authorization**: Secure login and registration using JWT (JSON Web Tokens). Role-based access control (Admin, Manager, Employee).
--   **Product Management**: Full CRUD operations for managing the product catalog.
--   **Request Workflow system**: 
-    -   Employees can submit requests for products.
-    -   Managers can review, approve, or reject pending requests.
--   **Clean Architecture**: Separation of concerns into Domain, Application, Infrastructure, and API layers.
--   **CQRS Pattern**: Segregation of Read (Queries) and Write (Commands) operations using MediatR for scalable and maintainable code.
--   **Rate Limiting**: Integrated endpoint rate limiting to protect the API from abuse.
--   **Logging**: Comprehensive structured logging using Serilog.
--   **API Documentation**: Interactive documentation utilizing Swagger and OpenAPI.
+## Project structure
 
-## Tech Stack
+| Project | Stack and responsibility |
+| --- | --- |
+| `StockNexusWeb/` | React, TypeScript, React Router, Tailwind CSS, and Vite. Contains the sign-in flow, role-specific screens, and API client. |
+| `StockNexusAPI/` | ASP.NET Core on .NET 10. Contains the REST controllers, application handlers, domain entities, and infrastructure for PostgreSQL, JWT, rate limiting, and Serilog. |
+| `StockNexusAPI.UnitTests/` | xUnit tests for product registration, lookup, and deletion handlers. |
 
--   **Framework**: .NET 10 (ASP.NET Core Web API)
--   **Language**: C#
--   **Architecture**: Clean Architecture, CQRS (Command Query Responsibility Segregation)
--   **Database**: Entity Framework Core
--   **Authentication**: JWT (JSON Web Tokens)
--   **Validation**: FluentValidation
--   **Mediator Pattern**: MediatR
--   **Logging**: Serilog
--   **API Documentation**: Swagger / OpenAPI
+The browser sends a JWT bearer token with authenticated API requests. The API validates the token and enforces roles and request ownership.
 
-## Architecture Diagram (Logical)
+The backend uses CQRS to separate write commands from read queries. Controllers dispatch both through MediatR, where FluentValidation checks request data before the handler runs. For example, `CreateRequestCommand` writes a pending request, while `GetManagerProductRequestsQuery` reads the assigned manager’s queue. Both use EF Core and the same PostgreSQL database.
 
 ```mermaid
-graph TD
-    A[API Layer / Controllers] --> B[Application Layer / MediatR]
-    B --> C[Domain Layer / Entities & Interfaces]
-    D[Infrastructure Layer / EF Core & Services] --> C
-    A --> D
+flowchart LR
+    Web["React frontend"] --> API["ASP.NET Core controllers"]
+    API --> Pipeline["MediatR pipeline"]
+    Pipeline --> Handlers["Command and query handlers"]
+    Handlers --> Data["EF Core / Npgsql"]
+    Data --> Database[("PostgreSQL")]
 ```
 
-## Getting Started
+## Run locally
 
-### Prerequisites
+Install the .NET 10 SDK, the EF Core 10 CLI (`dotnet ef`), Node.js 24 with npm, and PostgreSQL. Run the following commands from the repository root unless a step changes directories.
 
--   [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0)
--   [SQL Server](https://www.microsoft.com/en-us/sql-server/sql-server-downloads) 
--   Visual Studio or VS Code
+### 1. Configure the API
 
-### Setup Instructions
+Set these values with .NET user secrets for `StockNexusAPI` or environment variables. For environment variables, use double underscores in place of colons, such as `ConnectionStrings__DefaultConnection`.
 
-1.  **Clone the repository:**
-    ```bash
-    git clone https://github.com/LMoares/StockNexus.git
-    cd StockNexus
-    ```
+| Configuration key | Value |
+| --- | --- |
+| `ConnectionStrings:DefaultConnection` | Connection string for the local PostgreSQL database. The database user needs permission to apply migrations. |
+| `Jwt:Key` | A private signing key of at least 32 bytes. |
+| `Jwt:Issuer` and `Jwt:Audience` | Issuer and audience identifiers for this environment. |
+| `Jwt:ExpiresInMinutes` | Token lifetime in minutes, such as `60`. |
 
-2.  **Navigate to the API project:**
-    ```bash
-    cd StockNexusAPI
-    ```
+### 2. Run the API
 
-3.  **Database Configuration:**
-    Ensure your `appsettings.Development.json` or `appsettings.json` has the correct connection string for your local SQL Server instance.
+```sh
+dotnet dev-certs https --trust
+dotnet ef database update --project StockNexusAPI
+dotnet run --project StockNexusAPI --launch-profile https
+```
 
-4.  **Apply Migrations:**
-    Run the following command to create the database and apply the initial schema:
-    ```bash
-    dotnet ef database update
-    ```
+The API listens at `https://localhost:8000`, with Swagger UI at `https://localhost:8000/swagger` in development.
 
-5.  **Run the Application:**
-    ```bash
-    dotnet run
-    ```
+On a fresh database, provision the first administrator in the `Users` table with the `Admin` role, a lowercase email address, and a BCrypt password hash. Use that account to create a manager. When creating an employee who needs to submit requests, enter the manager’s account ID, which the manager can find under **My account**.
 
-6.  **Access Swagger UI:**
-    Navigate to the `/swagger` endpoint in your browser to interact with the API.
+### 3. Run the frontend
 
-## Key API Endpoints
+Open a second terminal at the repository root.
 
--   **Authentication**: `/api/User/login`, `/api/User/register`, `/api/User/register-admin`
--   **Products**: `GET /api/Product`, `POST /api/Product`, `DELETE /api/Product/{id}`
--   **Requests**: `POST /api/ProductRequests`, `GET /api/ProductRequests/employee`, `GET /api/ProductRequests/manager`, `PUT /api/ProductRequests/{id}/review`
+```sh
+cd StockNexusWeb
+npm ci
+npm run dev
+```
 
+Open `http://localhost:3000`. Vite forwards `/api` requests to `https://localhost:8000`. Set `STOCKNEXUS_API_TARGET` if the API runs at a different origin.
 
+## API endpoints
+
+| Method and path | Access and purpose |
+| --- | --- |
+| `POST /api/login` | Public. Sign in and receive a JWT. |
+| `GET /api/products` and `GET /api/products/{id}` | Any signed-in role. Browse the catalog or view a product. |
+| `POST /api/products` and `DELETE /api/products/{id}` | Manager or Administrator. Add or delete products. |
+| `POST /api/productRequests` and `GET /api/productRequests/employee` | Employee. Submit a request or list their own requests. |
+| `GET /api/productRequests/manager` and `PUT /api/productRequests` | Manager. List assigned requests or review one assigned pending request. |
+| `GET /api/productRequests/{id}` | View request details. The handler requires the requesting employee or assigned manager. |
+| `POST /api/users` | Manager or Administrator. Create an employee or manager account. |
+| `POST /api/users/admins` | Administrator. Create another administrator account. |
+
+Catalog and request lists accept `pageNumber` and `pageSize`. Use `searchTerm` to search catalog descriptions and `statusFilter` to filter request lists by `Pending`, `Approved`, or `Denied`.
+
+## Build and test
+
+```sh
+dotnet test StockNexusAPI/StockNexusAPI.slnx
+cd StockNexusWeb
+npm run lint
+npm run build
+```
+
+The frontend production build is written to `StockNexusWeb/dist/`.

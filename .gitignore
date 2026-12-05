@@ -1,5 +1,5 @@
 #-------------------------------------------------------------------
-# .gitignore for StockNexus (ASP.NET Core + Angular)
+# .gitignore for StockNexus (ASP.NET Core + React / Vite)
 #-------------------------------------------------------------------
 
 # --- Visual Studio / .NET ---
@@ -28,12 +28,28 @@ packages/
 *.dbmdl
 *.jfm
 
-# --- Angular / Node ---
+# --- React / Vite / Node.js ---
 ## Dependencies
 node_modules/
+
+## Build artifacts and caches
 dist/
-.angular/
+dist-ssr/
+.vite/
 .cache/
+*.tsbuildinfo
+coverage/
+
+## Environment / Config
+.env
+.env.*
+!.env.example
+
+## Package manager logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
 
 ## Environment / Config
 .env

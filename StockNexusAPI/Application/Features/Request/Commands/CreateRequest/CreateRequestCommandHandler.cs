@@ -1,7 +1,7 @@
 ﻿using MediatR;
 using Microsoft.EntityFrameworkCore;
 using StockNexusAPI.Application.Common.Interfaces;
-using StockNexusAPI.Domain.Entities;
+using StockNexusAPI.Application.Common.Exceptions;
 using StockNexusAPI.Domain.Enums;
 using StockNexusAPI.Infrastructure.Persistence;
 
@@ -22,20 +22,15 @@ namespace StockNexusAPI.Application.Features.Request.Commands.CreateRequest
                 throw new InvalidOperationException("Only authenticated users can submit requests");
             }
 
-            var employeeTask = _context.Users
+            var employee = await _context.Users
                 .AsNoTracking()
                 .FirstOrDefaultAsync(x => x.Id == _currentUserService.UserId.Value, token);
-            var productExistsTask = _context.Products.
-                AsNoTracking()
+            var productExists = await _context.Products
+                .AsNoTracking()
                 .AnyAsync(x => x.Id == request.ProductId, token);
 
-            await Task.WhenAll(employeeTask, productExistsTask);
-
-            var employee = await employeeTask;
-            var productExists = await productExistsTask;
-
             if (employee == null) throw new KeyNotFoundException("Employee not found");
-            if (employee.ManagerId == null) throw new InvalidOperationException("Requests cannot be submitted by employees without a manager");
+            if (employee.ManagerId == null) throw new ConflictException("A manager must be assigned before you can submit a request.");
             if (!productExists) throw new KeyNotFoundException("Product not found");
 
             var productRequest = new Domain.Entities.ProductRequest

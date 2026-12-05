@@ -9,7 +9,7 @@ namespace StockNexusAPI.API.Controllers
 {
     [ApiController]
     [Route("api/")]
-    [EnableRateLimiting("StandardApiPolicy")]
+    [EnableRateLimiting("StrictAuthPolicy")]
     public class AuthController : ControllerBase
     {
         private readonly IMediator _mediator;
@@ -20,10 +20,17 @@ namespace StockNexusAPI.API.Controllers
         }
 
         [HttpPost("login")]
-        public async Task<IActionResult> Login([FromBody] LoginUserCommand command)
+        public async Task<IActionResult> Login([FromBody] LoginUserCommand command, CancellationToken token)
         {
-            var jwtToken = await _mediator.Send(command);
-            return Ok(new { Token = jwtToken });
+            try
+            {
+                var jwtToken = await _mediator.Send(command, token);
+                return Ok(new { Token = jwtToken });
+            }
+            catch (UnauthorizedAccessException)
+            {
+                return Problem(statusCode: StatusCodes.Status401Unauthorized, detail: "Invalid email or password.");
+            }
         }
     }
  }
