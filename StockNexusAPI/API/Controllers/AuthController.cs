@@ -9,7 +9,7 @@ namespace StockNexusAPI.API.Controllers
 {
     [ApiController]
     [Route("api/")]
-    [EnableRateLimiting("StandardApiPolicy")]
+    [EnableRateLimiting("StrictApiPolicy")]
     public class AuthController : ControllerBase
     {
         private readonly IMediator _mediator;
