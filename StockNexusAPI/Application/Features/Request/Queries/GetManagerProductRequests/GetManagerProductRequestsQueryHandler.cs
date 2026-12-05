@@ -36,6 +36,7 @@ namespace StockNexusAPI.Application.Features.ProductRequest.Queries.GetManagerPr
 
             return await query
                 .OrderByDescending(x => x.CreatedAt)
+                .ThenByDescending(x => x.Id)
                 .Skip((request.PageNumber - 1) * request.PageSize)
                 .Take(request.PageSize)
                 .Select(x => new ProductRequestDto

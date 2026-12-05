@@ -1,5 +1,6 @@
 ﻿using MediatR;
 using Microsoft.EntityFrameworkCore;
+using StockNexusAPI.Application.Common.Exceptions;
 using StockNexusAPI.Infrastructure.Persistence;
 
 namespace StockNexusAPI.Application.Features.Product.Commands.RegisterProduct
@@ -17,7 +18,7 @@ namespace StockNexusAPI.Application.Features.Product.Commands.RegisterProduct
         {
             var productExists = await _context.Products.AnyAsync(x => x.Name == command.Name, token);
 
-            if (productExists) throw new InvalidOperationException($"Product with name '{command.Name}' already exists.");
+            if (productExists) throw new ConflictException($"Product with name '{command.Name}' already exists.");
 
             var product = new Domain.Entities.Product
             {
